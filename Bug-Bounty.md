@@ -8,7 +8,9 @@ $1,000 for any bug which affects the encryption, decryption and storage of walle
 
 $1,000 for any bug which affects the usage of crypto libraries in the code and can lead to monetary loss.
 
-$100 for all other bugs
+$1,000 for any other bugs which Cryptonomic believes can lead to monetary loss. 
+
+$100 for all other bugs.
 
 # Terms and conditions
 
