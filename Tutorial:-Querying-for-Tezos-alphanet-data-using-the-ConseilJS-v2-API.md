@@ -25,7 +25,7 @@ Let’s start by confirming Tezos data is indeed available from the current Cons
 import { ConseilMetadataClient } from 'conseiljs'
 const { getPlatforms } = ConseilMetadataClient;
     
-const url = "https://myconseilnode.com/tezos/alphanet";
+const url = "https://myconseilnode.com";
 const apiKey = "myapikey"
     
 async function foo(){
@@ -55,7 +55,7 @@ Now let’s enhance our code to confirm which Tezos networks this Conseil instan
 import { ConseilMetadataClient } from 'conseiljs'
 const { getPlatforms, getNetworks } = ConseilMetadataClient;
     
-const url = "https://myconseilnode.com/tezos/alphanet"
+const url = "https://myconseilnode.com"
 const apiKey = "myapikey"
     
 async function foo(){
@@ -90,7 +90,7 @@ const { getPlatforms,
         getNetworks, 
         getEntities } = ConseilMetadataClient;
             
-const url = "https://myconseilnode.com/tezos/alphanet"
+const url = "https://myconseilnode.com"
 const apiKey = "myapikey"
     
 async function foo(){
@@ -151,7 +151,7 @@ const { getPlatforms,
         getEntities,
         getAttributes } = ConseilMetadataClient;
             
-const url = "https://myconseilnode.com/tezos/alphanet"
+const url = "https://myconseilnode.com"
 const apiKey = "myapikey"
     
 async function foo(){
