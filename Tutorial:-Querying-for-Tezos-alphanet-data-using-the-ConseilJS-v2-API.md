@@ -526,3 +526,7 @@ In the above query we
 * limited the returned results to 1,000 records.
 
 As it turns out, there were five delegation operations between blocks 10,000 and 12,000.
+
+## Conclusion
+
+Thanks for reading this tutorial so far. If you encounter any issues, feel free to join our Riot group for [developers](https://matrix.to/#/!rUwpbdwWhWgKINPyOD:cryptonomic.tech) and get help. As people read this tutorial and provide feedback, we will add more example queries so make sure to come back here to learn more. Happy querying!
