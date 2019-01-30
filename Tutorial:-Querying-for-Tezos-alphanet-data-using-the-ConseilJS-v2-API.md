@@ -432,3 +432,97 @@ Returned `valuesForOperationKind` variable will look like:
 Of course, Tezos supports more operation kinds but these are just the ones Conseil came across in alphanet at the point at which it was queried.
 
 Now that we know how to use metadata queries to understand the available data, we can move on to querying for data.
+
+## Data Queries
+Now that we are armed with all the metadata we need, we can actually start pulling the data we want.
+
+### Fetching delegations in a block range
+
+Let's try to find all delegations between blocks 10,000 and 12,000 and report both the delegators and the bakers they are delegating to. To perform this, we will be using `executeEntityQuery` function of `ConseilDataClient` namespace, and various functions from `ConseilQueryBuilder` namespace.
+
+`executeEntityQuery` takes 5 parameters;
+
+1. **serverInfo**: a ConseilServerInfo object, which has 2 fields; `url` and `apiKey`
+2. **platform**: The platform we will be querying; in our case it will be `tezos`
+3. **network**: Which network of the above mentioned platform to query; in our case it will be `alphanet`
+4. **entity**: Which entity we will be querying; in our case it will be `operations`
+5. **query**: The query object which we will be building using the `ConseilQueryBuilder` functions.
+
+In this example, we will be using all 5 `ConseilQueryBuilder` functions.
+**addFields**, **queryBuilder**, **addPredicate**, **addOrdering**, and **setLimit* 
+To better understand how these functions work and what sorts of parameters they receive, please refer to our API Documentation.
+
+```javascript
+import { ConseilDataClient, ConseilQuery } from 'conseiljs'
+const { executeEntityQuery } = ConseilDataClient;
+const { blankQuery, addPredicate, addOrdering } = ConseilQuery;
+
+const conseilServer = {
+  url: "https://myconseilnode.com/tezos/alphanet",
+  apiKey: "myapikey"
+};
+const platform = "tezos";
+const network = "alphanet";
+const entity = "operations";
+
+let query = blankQuery();
+query = addFields(query, ['operation_group_hash','block_level','kind','source','delegate'])
+query = addPredicate(query, 'kind', 'in', ['delegation'], false);
+query = addPredicate(query, 'block_level', 'between', [10000,12000],false);
+query = addOrdering(query, 'balance', 'desc');
+query = setLimit(query, 1000);
+
+async function foo(){
+  const queryResults = await executeEntityQuery(conseilServer, platform, network, entity, query);
+  return queryResults;
+}
+```
+The `queryResults` variable will return:
+
+```json
+[
+    {
+        "source": "tz1SsvTqeMmR9FW1D81dw9AaZPPwxSKFGuja",
+        "block_level": 10232,
+        "operation_group_hash": "onjnC72xRyE1Z2mydkGPRJkmiawFi9Y78JVKQQo4chd7oJLcFrz",
+        "delegate": "tz1SsvTqeMmR9FW1D81dw9AaZPPwxSKFGuja",
+        "kind": "delegation"
+    },
+    {
+        "source": "tz1db53osfzRqqgQeLtBt4kcFcQoXJwPJJ5G",
+        "block_level": 11143,
+        "operation_group_hash": "op4GYeewLZt9kvv3PYDWJph9cAZTVirrp6uJXVbxBg7JWnULg34",
+        "delegate": "tz1db53osfzRqqgQeLtBt4kcFcQoXJwPJJ5G",
+        "kind": "delegation"
+    },
+    {
+        "source": "KT1Bq7LEmYJyjghJAMMxt3V9FqXy9pfXAqrq",
+        "block_level": 11826,
+        "operation_group_hash": "opPs7KAVZHdieascPba2KwK5EkmHvX7ZyjGkrVWYepFLUQRg4qV",
+        "delegate": "tz1LdZ6S8ScNMgaCLqrekDvbBWhLqtUebk23",
+        "kind": "delegation"
+    },
+    {
+        "source": "tz1Q9oZm21A3jhHjNUtrnVYEy8PbUeBf2wUV",
+        "block_level": 11029,
+        "operation_group_hash": "oodzAkkQyYeUHN9SpLf4dnGwcehxsY9UKGTXVoekc4ogX5R9a9Q",
+        "delegate": "tz1Q9oZm21A3jhHjNUtrnVYEy8PbUeBf2wUV",
+        "kind": "delegation"
+    },
+    {
+        "source": "tz1bxe2zpe15B2TKajfT67Zp5oey6ptb5bsv",
+        "block_level": 11236,
+        "operation_group_hash": "onrpv2ana8A3X5T97hi2HGESd4frNfpuHuXL2mNAxwuhwZP25jH",
+        "delegate": "tz1bxe2zpe15B2TKajfT67Zp5oey6ptb5bsv",
+        "kind": "delegation"
+    }
+]
+```
+In the above query we
+
+* asked for five specific columns
+* applied two conditions
+* set a specific sort order
+* limited the returned results to 1,000 records.
+
+As it turns out, there were five delegation operations between blocks 10,000 and 12,000.
