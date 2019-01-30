@@ -21,7 +21,7 @@ import { ConseilMetadataClient } from 'conseiljs'
 ### Querying for platforms
 Let’s start by confirming Tezos data is indeed available from the current Conseil instance:
 
-```
+```javascript
 import { ConseilMetadataClient } from 'conseiljs'
 const { getPlatforms } = ConseilMetadataClient;
     
@@ -51,7 +51,7 @@ Great, Tezos is indeed supported!
 
 Now let’s enhance our code to confirm which Tezos networks this Conseil instance offers data for:
 
-```
+```javascript
 import { ConseilMetadataClient } from 'conseiljs'
 const { getPlatforms, getNetworks } = ConseilMetadataClient;
     
@@ -84,7 +84,7 @@ Alphanet is also supported by this instance! Some other Conseil instances might 
 
 Now let’s enhance our code to understand what kinds of data we can query from our Conseil instance.
 
-```
+```javascript
 import { ConseilMetadataClient } from 'conseiljs'
 const { getPlatforms, 
         getNetworks, 
@@ -144,7 +144,7 @@ So this means we can query for information about blocks, accounts, operation gro
 
 The entities above effectively correspond to tables in the Conseil database. Let's now investigate which columns from these tables are available.
 
-```
+```javascript
 import { ConseilMetadataClient } from 'conseiljs'
 const { getPlatforms, 
         getNetworks, 
@@ -393,7 +393,7 @@ Querying for attributes for blocks and accounts is left as an exercise for the r
 
 Let's now figure out how many different kinds of operations Conseil has in its database.
 
-```
+```javascript
 import { ConseilMetadataClient } from 'conseiljs'
 const { getPlatforms, 
         getNetworks, 
