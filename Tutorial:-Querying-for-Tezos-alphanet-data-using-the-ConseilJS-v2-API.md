@@ -384,7 +384,7 @@ Returned `attributesForOperations` variable will look like:
         "entity": "operations"
     }
 ]
-
+```
 Wow, that's a lot of attributes to explore! Observe that the returned data lists for each attribute things like its cardinality, i.e. how many unique values the attribute has, and data type.
 
 Querying for attributes for blocks and accounts is left as an exercise for the reader!
