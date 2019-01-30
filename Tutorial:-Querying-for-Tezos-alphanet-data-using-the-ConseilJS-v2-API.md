@@ -5,10 +5,10 @@ You will need to either run your own Conseil instance or ask Cryptonomic for acc
 ### URL and apiKey variables
 
 When querying Conseil through ConseilJS, we will provide our functions with `url` and `apiKey` parameters which should look something like this:
-
-`"url": "https://myconseilnode.com/tezos/alphanet",`
-`"apiKey": "myapikey"`
-
+```
+"url": "https://myconseilnode.com/tezos/alphanet",
+"apiKey": "myapikey"
+```
 
 ## Metadata Queries
 
@@ -39,8 +39,8 @@ Returned `platforms` variable will look like:
 ```json
     [
       {
-        name: "tezos",
-        displayName: "Tezos"
+        "name": "tezos",
+        "displayName": "Tezos"
       }
     ]
 ```
@@ -70,10 +70,10 @@ Returned `networks` variable will look like:
 ```json
     [
       {
-        name: "alphanet",
-        displayName: "Alphanet",
-        platform: "tezos",
-        network: "alphanet"
+        "name": "alphanet",
+        "displayName": "Alphanet",
+        "platform": "tezos",
+        "network": "alphanet"
       }
     ]
 ```
