@@ -15,7 +15,7 @@ When querying Conseil through ConseilJS, we will provide our functions with `url
 Let us first use the metadata queries to ensure we can get the data we want. To do so, we should first import the required namespace from ConseilJS to our project.
 
 ```
-    import { ConseilMetadataClient } from 'conseiljs'
+import { ConseilMetadataClient } from 'conseiljs'
 ````
 
 ### Querying for platforms
