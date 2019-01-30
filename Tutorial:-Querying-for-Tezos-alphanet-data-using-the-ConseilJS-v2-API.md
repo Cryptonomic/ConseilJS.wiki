@@ -401,7 +401,7 @@ const { getPlatforms,
         getAttributes,
         getAttributeValues } = ConseilMetadataClient;
             
-const url = "https://myconseilnode.com/tezos/alphanet"
+const url = "https://myconseilnode.com"
 const apiKey = "myapikey"
     
 async function foo(){
