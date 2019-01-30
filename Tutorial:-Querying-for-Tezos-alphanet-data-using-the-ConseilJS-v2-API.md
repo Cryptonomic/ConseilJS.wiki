@@ -6,7 +6,7 @@ You will need to either run your own Conseil instance or ask Cryptonomic for acc
 
 When querying Conseil through ConseilJS, we will provide our functions with `url` and `apiKey` parameters which should look something like this:
 ```
-"url": "https://myconseilnode.com/tezos/alphanet",
+"url": "https://myconseilnode.com",
 "apiKey": "myapikey"
 ```
 
