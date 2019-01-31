@@ -467,7 +467,7 @@ const entity = "operations";
 
 let query = blankQuery();
 query = addFields(query, ['operation_group_hash','block_level','kind','source','delegate'])
-query = addPredicate(query, 'kind', 'in', ['delegation'], false);
+query = addPredicate(query, 'kind', 'eq', ['delegation'], false);
 query = addPredicate(query, 'block_level', 'between', [10000,12000],false);
 query = addOrdering(query, 'balance', 'desc');
 query = setLimit(query, 1000);
