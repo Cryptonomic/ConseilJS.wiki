@@ -1,4 +1,4 @@
-In this walkthrough, we will use ConseilJS library to query for some Tezos alphanet blockchain data.
+In this walkthrough, we will ConseilJS to query for some Tezos alphanet blockchain data.
 
 You will need to either run your own Conseil instance or ask Cryptonomic for access to their `dev` instance going against the Tezos alphanet.
 
@@ -6,7 +6,7 @@ You will need to either run your own Conseil instance or ask Cryptonomic for acc
 
 When querying Conseil through ConseilJS, we will provide our functions with `url` and `apiKey` parameters which should look something like this:
 ```
-"url": "https://myconseilnode.com",
+"url": "https://myconseilnode:8080.com",
 "apiKey": "myapikey"
 ```
 
@@ -34,7 +34,7 @@ async function foo(){
 }
 ```
 
-Returned `platforms` variable will look like:
+The returned `platforms` variable will look like:
 
 ```json
 [
@@ -65,7 +65,7 @@ async function foo(){
 }
 ```
 
-Returned `networks` variable will look like:
+The returned `networks` variable will look like:
 
 ```json
 [
@@ -101,7 +101,7 @@ async function foo(){
 }
 ```
 
-Returned `entities` variable will look like:
+The returned `entities` variable will look like:
 
 ```json
 [
@@ -163,7 +163,7 @@ async function foo(){
 }
 ```
     
-Returned `attributesForOperations` variable will look like:
+The returned `attributesForOperations` variable will look like:
 
 ```json
 [
@@ -414,7 +414,7 @@ async function foo(){
 }
 ```
 
-Returned `valuesForOperationKind` variable will look like:
+The returned `valuesForOperationKind` variable will look like:
 
 ```json
 [
