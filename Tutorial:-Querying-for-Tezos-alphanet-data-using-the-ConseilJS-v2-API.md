@@ -455,7 +455,7 @@ To better understand how these functions work and what sorts of parameters they 
 ```javascript
 import { ConseilDataClient, ConseilQuery } from 'conseiljs'
 const { executeEntityQuery } = ConseilDataClient;
-const { blankQuery, addPredicate, addOrdering } = ConseilQuery;
+const { blankQuery, addFields, addPredicate, addOrdering, setLimit } = ConseilQuery;
 
 const conseilServer = {
   url: "https://myconseilnode.com/tezos/alphanet",
