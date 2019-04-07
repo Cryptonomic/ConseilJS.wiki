@@ -453,9 +453,9 @@ In this example, we will be using all 5 `ConseilQueryBuilder` functions.
 To better understand how these functions work and what sorts of parameters they receive, please refer to our API Documentation.
 
 ```javascript
-import { ConseilDataClient, ConseilQuery } from 'conseiljs'
+import { ConseilDataClient, ConseilQueryBuilder } from 'conseiljs'
 const { executeEntityQuery } = ConseilDataClient;
-const { blankQuery, addFields, addPredicate, addOrdering, setLimit } = ConseilQuery;
+const { blankQuery, addFields, addPredicate, addOrdering, setLimit } = ConseilQueryBuilder;
 
 const conseilServer = {
   url: "https://myconseilnode.com/tezos/alphanet",
